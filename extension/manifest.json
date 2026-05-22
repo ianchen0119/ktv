@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "KTV Vocal Remover",
+  "version": "1.0",
+  "description": "即時消除瀏覽器分頁音訊中的人聲（中央聲道消除）",
+  "permissions": ["tabCapture", "offscreen"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "KTV Vocal Remover"
+  }
+}
