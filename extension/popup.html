@@ -4,30 +4,52 @@
   <meta charset="utf-8">
   <style>
     body {
-      width: 220px;
-      padding: 16px;
+      width: 260px;
+      padding: 14px;
       font-family: system-ui, sans-serif;
-      text-align: center;
     }
-    h2 { margin: 0 0 12px; font-size: 15px; }
+    h2 { margin: 0 0 10px; font-size: 15px; text-align: center; }
     button {
       width: 100%;
-      padding: 10px;
-      font-size: 14px;
+      padding: 9px;
+      font-size: 13px;
       border: none;
       border-radius: 6px;
       cursor: pointer;
       background: #4caf50;
       color: #fff;
+      margin-bottom: 8px;
     }
     button.active { background: #e53935; }
-    #status { margin-top: 10px; font-size: 12px; color: #555; }
+    button.secondary { background: #1976d2; }
+    button.mic { background: #ff9800; }
+    button.mic.active { background: #c62828; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .row { display: flex; align-items: center; font-size: 12px; margin: 6px 0; }
+    .row label { width: 70px; }
+    .row input[type=range] { flex: 1; }
+    .row span { width: 36px; text-align: right; }
+    #status { margin-top: 8px; font-size: 12px; color: #555; text-align: center; }
+    .tip { font-size: 11px; color: #b26a00; background: #fff8e1; padding: 6px; border-radius: 5px; margin-top: 8px; }
   </style>
 </head>
 <body>
   <h2>🎤 KTV 人聲消除</h2>
   <button id="btn">開始消除人聲</button>
+
+  <hr style="border:none;border-top:1px solid #eee;margin:10px 0;">
+
+  <button id="micBtn" class="mic" disabled>🎙️ 開啟麥克風</button>
+  <button id="permBtn" class="secondary">授權麥克風（首次使用）</button>
+
+  <div class="row"><label>🎵 音樂</label><input id="musicVol" type="range" min="0" max="150" value="100"><span id="musicVal">100</span></div>
+  <div class="row"><label>🎙️ 麥克風</label><input id="micVol" type="range" min="0" max="200" value="100"><span id="micVal">100</span></div>
+  <div class="row"><label>✨ 殘響</label><input id="reverb" type="range" min="0" max="100" value="20"><span id="reverbVal">20</span></div>
+  <div class="row"><label>🛡️ 回授抑制</label><input id="aec" type="checkbox"><span style="font-size:10px;color:#888;">AEC</span></div>
+
   <div id="status">未啟動</div>
+  <div class="tip">⚠️ 請使用耳機，避免麥克風收到喇叭聲造成嘯叫（回授）。</div>
+
   <script src="popup.js"></script>
 </body>
 </html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <title>KTV 麥克風授權</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 24px;
+      text-align: center;
+      line-height: 1.6;
+    }
+    h1 { font-size: 20px; }
+    button {
+      padding: 12px 24px;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #4caf50;
+      color: #fff;
+      cursor: pointer;
+    }
+    #status { margin-top: 16px; color: #555; }
+    .tip { background: #fffbe6; padding: 10px; border-radius: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>🎤 KTV 麥克風授權</h1>
+  <p>請允許瀏覽器存取麥克風，授權一次後即可在 KTV 模式中演唱。</p>
+  <p class="tip">⚠️ 建議戴耳機演唱，避免麥克風收到喇叭聲產生回授嘯叫。</p>
+  <button id="grant">授權麥克風</button>
+  <div id="status"></div>
+  <script src="permission.js"></script>
+</body>
+</html>
